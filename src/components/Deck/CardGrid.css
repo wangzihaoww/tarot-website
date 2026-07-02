@@ -1,0 +1,32 @@
+.card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.card-grid-item {
+  animation: fadeInUp 0.5s ease backwards;
+}
+
+.card-grid-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+
+.card-grid-empty p {
+  font-size: 20px;
+  margin-bottom: 8px;
+  color: var(--gold);
+}
+
+.card-grid-empty span {
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .card-grid {
+    gap: 12px;
+  }
+}

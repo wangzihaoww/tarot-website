@@ -1,0 +1,95 @@
+.tarot-card {
+  perspective: 1000px;
+  cursor: default;
+}
+
+.tarot-card.small {
+  width: 80px;
+  height: 133px;
+  --card-inner-radius: 8px;
+}
+
+.tarot-card.medium {
+  width: var(--card-width);
+  height: var(--card-height);
+  --card-inner-radius: var(--card-radius);
+}
+
+.tarot-card.large {
+  width: 200px;
+  height: 333px;
+  --card-inner-radius: 16px;
+}
+
+.tarot-card.clickable {
+  cursor: pointer;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.card-inner.revealed {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: var(--card-inner-radius);
+  overflow: hidden;
+}
+
+.card-front {
+  transform: rotateY(180deg);
+  border: 2px solid var(--gold);
+  box-shadow: var(--shadow-gold);
+}
+
+.card-back {
+  border: 2px solid var(--purple-light);
+  box-shadow: var(--shadow-purple);
+  background: var(--bg-card);
+}
+
+.tarot-card.clickable:hover .card-back {
+  box-shadow: 0 0 30px rgba(107, 63, 160, 0.5);
+  border-color: var(--gold);
+}
+
+.tarot-card.clickable:hover .card-front {
+  box-shadow: 0 0 30px rgba(201, 168, 76, 0.5);
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.8) rotateY(180deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateY(180deg);
+  }
+}
+
+.tarot-card.appearing .card-inner.revealed {
+  animation: cardAppear 0.6s ease-out forwards;
+}
+
+@media (max-width: 768px) {
+  .tarot-card.medium {
+    width: 120px;
+    height: 200px;
+  }
+  .tarot-card.large {
+    width: 150px;
+    height: 250px;
+  }
+}

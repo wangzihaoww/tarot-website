@@ -1,0 +1,94 @@
+.card-back-design {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #1a1050, #0d1b3e, #1a1050);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.card-back-design::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      transparent 10deg,
+      rgba(201, 168, 76, 0.03) 10deg,
+      rgba(201, 168, 76, 0.03) 12deg
+    );
+  pointer-events: none;
+}
+
+.card-back-border {
+  position: absolute;
+  inset: 8px;
+  border: 2px solid rgba(201, 168, 76, 0.6);
+  border-radius: 4px;
+}
+
+.card-back-inner-border {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  border-radius: 3px;
+}
+
+.card-back-center {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.card-back-star {
+  font-size: 32px;
+  color: var(--gold);
+  text-shadow: 0 0 15px rgba(201, 168, 76, 0.6);
+  animation: glow 2s ease-in-out infinite;
+  line-height: 1;
+}
+
+.card-back-moon {
+  font-size: 18px;
+  color: var(--purple-light);
+  margin-top: 4px;
+}
+
+.card-back-corners .corner {
+  position: absolute;
+  font-size: 12px;
+  color: var(--gold);
+}
+
+.corner.tl { top: 10px; left: 10px; }
+.corner.tr { top: 10px; right: 10px; }
+.corner.bl { bottom: 10px; left: 10px; }
+.corner.br { bottom: 10px; right: 10px; }
+
+.card-back-dots {
+  position: absolute;
+  inset: 20px;
+  background-image:
+    radial-gradient(circle, rgba(201, 168, 76, 0.15) 1px, transparent 1px);
+  background-size: 16px 16px;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .card-back-star {
+    font-size: 24px;
+  }
+  .card-back-moon {
+    font-size: 14px;
+  }
+  .card-back-border {
+    inset: 5px;
+  }
+  .card-back-inner-border {
+    inset: 9px;
+  }
+}

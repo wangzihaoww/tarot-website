@@ -1,0 +1,74 @@
+.card-filter {
+  margin-bottom: 24px;
+}
+
+.filter-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.filter-group {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  background: rgba(107, 63, 160, 0.15);
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  transition: all 0.3s;
+}
+
+.filter-btn:hover {
+  background: rgba(107, 63, 160, 0.25);
+  color: var(--text-primary);
+}
+
+.filter-btn.active {
+  background: rgba(201, 168, 76, 0.2);
+  color: var(--gold);
+  border-color: rgba(201, 168, 76, 0.4);
+}
+
+.filter-search {
+  width: 100%;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 400px;
+  padding: 10px 16px;
+  border-radius: 25px;
+  background: rgba(107, 63, 160, 0.1);
+  border: 1px solid rgba(107, 63, 160, 0.3);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-family: var(--font-body);
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 15px rgba(201, 168, 76, 0.15);
+}
+
+@media (max-width: 768px) {
+  .filter-btn {
+    padding: 5px 12px;
+    font-size: 12px;
+  }
+  .search-input {
+    max-width: 100%;
+  }
+}
